@@ -8,6 +8,13 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const cloudinary = require("cloudinary").v2;
+
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+});
 const pool = require("./db");
 
 const app = express();
@@ -76,17 +83,9 @@ function requireCustomer(req, res, next) {
 // Serve uploaded clothing images
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// Configure image storage
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, path.join(__dirname, "uploads"));
-    },
 
-    filename: (req, file, cb) => {
-        const uniqueName = Date.now() + path.extname(file.originalname);
-        cb(null, uniqueName);
-    }
-});
+// Configure image storage for Cloudinary
+const storage = multer.memoryStorage();
 
 const upload = multer({
     storage: storage,
@@ -102,21 +101,50 @@ const upload = multer({
     }
 });
 
-// Upload image API
-app.post("/api/seller/upload-image", verifyToken, requireSeller, upload.single("image"), (req, res) => {
-    if (!req.file) {
-        return res.status(400).json({
-            success: false,
-            message: "Please select an image."
-        });
-    }
 
-    res.json({
-        success: true,
-        message: "Image uploaded successfully!",
-        image_url: `http://localhost:3000/uploads/${req.file.filename}`
-    });
-});
+
+// Upload image API - Cloudinary
+app.post(
+    "/api/seller/upload-image",
+    verifyToken,
+    requireSeller,
+    upload.single("image"),
+    (req, res) => {
+
+        if (!req.file) {
+            return res.status(400).json({
+                success: false,
+                message: "Please select an image."
+            });
+        }
+
+        const stream = cloudinary.uploader.upload_stream(
+            {
+                folder: "stylehub",
+                resource_type: "image"
+            },
+            (error, result) => {
+
+                if (error) {
+                    console.error("Cloudinary error:", error);
+
+                    return res.status(500).json({
+                        success: false,
+                        message: "Image upload failed."
+                    });
+                }
+
+                res.json({
+                    success: true,
+                    message: "Image uploaded successfully!",
+                    image_url: result.secure_url
+                });
+            }
+        );
+
+        stream.end(req.file.buffer);
+    }
+);
 
 // HOME ROUTE
 app.get("/", (req, res) => {
@@ -585,63 +613,82 @@ app.post("/api/seller/login", async (req, res) => {
     }
 });
 
-// ADD NEW PRODUCT
 
-app.get("/api/seller/products", verifyToken, requireSeller, async (req, res) => {
+// ADD NEW PRODUCT
+app.post("/api/seller/products", verifyToken, requireSeller, async (req, res) => {
     try {
-        const result = await pool.query(
-            `SELECT
-                products.*,
-                categories.category_name
-             FROM products
-             LEFT JOIN categories
-             ON products.category_id = categories.category_id
-             WHERE products.is_active = TRUE
-             ORDER BY products.product_id DESC`
+        const {
+            product_name,
+            description,
+            price,
+            category_name,
+            image_url,
+            stock
+        } = req.body;
+
+        // Validate product details
+        if (
+            !product_name?.trim() ||
+            !description?.trim() ||
+            !category_name?.trim() ||
+            !image_url?.trim() ||
+            !Number.isFinite(Number(price)) ||
+            Number(price) <= 0 ||
+            !Number.isInteger(Number(stock)) ||
+            Number(stock) < 0
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please enter valid product details."
+            });
+        }
+
+        // Find category ID
+        const category = await pool.query(
+            "SELECT category_id FROM categories WHERE category_name = $1",
+            [category_name.trim()]
         );
 
-        res.json({
+        if (category.rows.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid category."
+            });
+        }
+
+        // Save product in database
+        const result = await pool.query(
+            `INSERT INTO products
+            (product_name, description, price, category_id, image_url, stock, is_active)
+            VALUES ($1, $2, $3, $4, $5, $6, TRUE)
+            RETURNING *`,
+            [
+                product_name.trim(),
+                description.trim(),
+                Number(price),
+                category.rows[0].category_id,
+                image_url.trim(),
+                Number(stock)
+            ]
+        );
+
+        res.status(201).json({
             success: true,
-            products: result.rows
+            message: "Product added successfully!",
+            product: result.rows[0]
         });
 
     } catch (error) {
-        console.error("Load Seller Products Error:", error.message);
+        console.error("Add Product Error:", error.message);
 
         res.status(500).json({
             success: false,
-            message: "Unable to load products."
+            message: "Unable to add product."
         });
     }
 });
 
-// GET ALL SELLER PRODUCTS
-app.get("/api/seller/products", async (req, res) => {
-    try {
-        const result = await pool.query(`
-            SELECT
-                products.*,
-                categories.category_name
-            FROM products
-            LEFT JOIN categories
-            ON products.category_id = categories.category_id
-            ORDER BY products.product_id DESC
-        `);
 
-        res.json({
-            success: true,
-            products: result.rows
-        });
-
-    } catch (error) {
-        console.error("Seller Products Error:", error.message);
-
-        res.status(500).json({
-            success: false,
-            message: "Unable to load products."
-        });
-    }
-});
 
 // GET ALL CUSTOMER ORDERS FOR SELLER
 app.get("/api/seller/orders", verifyToken, requireSeller, async (req, res) => {
