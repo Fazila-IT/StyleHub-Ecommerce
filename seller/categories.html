@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Categories | StyleHub</title>
+
+    <link rel="stylesheet" href="seller.css">
+
+
+
+    <style>
+body {
+    background-color: #f7f5f3;
+}
+
+.category-management {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.category-management h1 {
+    color: #514b45;
+    margin-bottom: 8px;
+}
+
+.category-management > p {
+    color: #817970;
+    margin-bottom: 25px;
+}
+
+/* Header */
+.dashboard-header {
+    background: #e91e63;
+    color: #ffffff;
+}
+
+.dashboard-header h2 span {
+    color: #ffffff;
+}
+
+.dashboard-header a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.dashboard-header a:hover {
+    color: #fce4ec;
+}
+
+/* Add Category Form */
+.category-form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    margin: 25px 0;
+    box-shadow: 0 4px 15px rgba(81, 75, 69, 0.08);
+}
+
+.category-form h2 {
+    color: #514b45;
+    margin-bottom: 15px;
+}
+
+.category-form label {
+    display: block;
+    color: #514b45;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.category-form input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0 18px;
+    border: 1px solid #ddd6d0;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+}
+
+.category-form input:focus {
+    border-color: #e91e63;
+    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.10);
+}
+
+.category-form input[type="file"] {
+    background: #f7f5f3;
+    cursor: pointer;
+}
+
+/* Add Button */
+.category-form button {
+    background-color: #e91e63;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.category-form button:hover {
+    background-color: #c2185b;
+    transform: translateY(-2px);
+}
+
+/* Category List */
+.category-list {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(81, 75, 69, 0.08);
+}
+
+.category-list h2 {
+    color: #514b45;
+    margin-bottom: 20px;
+}
+
+/* Category Items */
+.category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background-color: #f7f5f3;
+    transition: 0.3s ease;
+}
+
+.category-item:hover {
+    background-color: #eeeae6;
+}
+
+.category-item:last-child {
+    margin-bottom: 0;
+}
+
+.category-item span {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 600;
+    color: #514b45;
+    overflow-wrap: anywhere;
+}
+
+/* Action Buttons */
+.category-item > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.category-action {
+    width: auto !important;
+    min-width: 85px;
+    height: auto !important;
+    padding: 10px 20px !important;
+    border: none !important;
+    border-radius: 25px !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.edit-category-btn,
+.delete-category-btn {
+    background-color: #e91e63 !important;
+}
+
+.category-action:hover {
+    background-color: #c2185b !important;
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* Message */
+.category-message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Back Link */
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #514b45;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.back-link:hover {
+    color: #e91e63;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    .category-management {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .category-form,
+    .category-list {
+        padding: 20px;
+    }
+
+    .category-item {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .category-item > div {
+        gap: 6px;
+    }
+
+    .category-action {
+        min-width: 65px;
+        padding: 9px 12px !important;
+        font-size: 12px !important;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="dashboard-header">
+
+        <h2>StyleHub<span>.</span> Seller Panel</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="category-management">
+
+        <h1>Manage Categories</h1>
+
+        <p>Add, edit and manage your StyleHub store categories.</p>
+
+
+        <!-- ADD CATEGORY FORM -->
+
+        <div class="category-form">
+
+            <h2>Add New Category</h2>
+
+            <form id="categoryForm">
+
+                <!-- Category Name -->
+<input
+    type="text"
+    id="categoryName"
+    placeholder="Enter category name"
+    required
+>
+
+<!-- Category Image -->
+<label for="categoryImage">Upload Category Image</label>
+
+<input
+    type="file"
+    id="categoryImage"
+    accept="image/*"
+    required
+>
+
+<!-- Image Preview -->
+<img
+    id="categoryImagePreview"
+    src=""
+    alt="Category Preview"
+    style="
+        display: none;
+        width: 150px;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    "
+>
+
+                <button type="submit">Add Category</button>
+
+            </form>
+
+            <p id="categoryMessage" class="category-message"></p>
+
+        </div>
+
+
+        <!-- EXISTING CATEGORIES -->
+
+        <div class="category-list">
+
+            <h2>Existing Categories</h2>
+
+            <div id="categoryContainer">
+
+                Loading categories...
+
+            </div>
+
+        </div>
+
+
+        <!-- BACK TO DASHBOARD -->
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="categories.js"></script>
+
+</body>
+
+</html>

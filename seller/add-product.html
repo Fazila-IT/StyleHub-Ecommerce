@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | StyleHub Seller</title>
+    <link rel="stylesheet" href="seller.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h2>StyleHub<span>.</span> Seller Panel</h2>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="add-product-container">
+
+        <h1>Add New Product</h1>
+        <p>Enter the details of your new product.</p>
+
+        <form id="addProductForm">
+
+            <label>Product Name</label>
+            <input type="text" id="productName" required>
+
+            <label>Description</label>
+            <textarea id="description" required></textarea>
+
+            <label>Price (Rs.)</label>
+            <input type="number" id="price" min="1" required>
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Women">Women</option>
+                <option value="Men">Men</option>
+                <option value="Kids">Kids</option>
+                <option value="Accessories">Accessories</option>
+            </select>
+
+            <label>Product Image URL</label>
+            <label for="productImage">Upload Product Image:</label>
+
+<input
+    type="file"
+    id="productImage"
+    accept="image/*"
+>
+
+<img
+    id="imagePreview"
+    src=""
+    alt="Product Preview"
+    style="display:none; width:150px; margin-top:10px;"
+>
+
+<input
+    type="hidden"
+    id="imageUrl"
+>
+
+            <label>Available Stock</label>
+            <input type="number" id="stock" min="0" required>
+
+            <button type="submit">Add Product</button>
+
+            <p id="productMessage"></p>
+
+        </form>
+
+    </main>
+
+    <script src="add-product.js"></script>
+
+</body>
+</html>

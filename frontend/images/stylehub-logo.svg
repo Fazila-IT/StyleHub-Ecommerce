@@ -1,0 +1,11 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 90">
+  <g fill="none" stroke="#B33B61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 14 C42 3 59 3 59 14 C59 25 82 34 91 59 H10 C19 34 42 25 42 14Z"/>
+    <path d="M50 25 L50 49"/>
+    <path d="M50 49 C39 49 34 57 34 68 H66 C66 57 61 49 50 49Z" fill="#B33B61"/>
+  </g>
+  <text x="108" y="61" font-family="Georgia,serif" font-size="49" font-weight="bold" fill="#514B45">Style</text>
+  <text x="230" y="61" font-family="Georgia,serif" font-size="49" font-weight="bold" fill="#B33B61">Hub</text>
+  <circle cx="337" cy="57" r="4" fill="#B33B61"/>
+</svg>

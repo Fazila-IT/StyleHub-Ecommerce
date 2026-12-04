@@ -1,0 +1,238 @@
+
+/* General Styling */
+:root {
+    --black:#e91e63;
+    --dark: #625B53;
+    --gold: #C49A62;
+    --gold-hover: #AE824B;
+    --cream: #F5F1EA;
+    --white: #FFFFFF;
+    --light-gray: #E9E5DF;
+    --pink: #e91e63;
+    --pink-hover: #c2185b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--cream);
+}
+
+/* Login Page */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: var(--white);
+    width: 380px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.login-box h1 {
+    text-align: center;
+    color: var(--black);
+    margin-bottom: 25px;
+}
+
+.login-box h1 span {
+    color: var(--gold);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    background: var(--pink);
+    color: var(--white);
+    border: 1px solid var(--pink);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: var(--pink-hover);
+    border-color: var(--pink-hover);
+    color: var(--white);
+}
+
+button:disabled {
+    background: #e9a0b8;
+    border-color: #e9a0b8;
+    color: var(--white);
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header h2 span {
+    color: var(--gold);
+}
+
+.dashboard-header button {
+    width: auto;
+    padding: 10px 20px;
+}
+
+/* Dashboard */
+.dashboard-container {
+    padding: 50px 5%;
+}
+
+.dashboard-container h1 {
+    margin-bottom: 15px;
+    color: var(--black);
+}
+
+.dashboard-container p {
+    margin-bottom: 12px;
+    color: #666;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.dashboard-card h2 {
+    margin-bottom: 15px;
+    color: var(--black);
+}
+
+.dashboard-card a {
+    display: inline-block;
+    margin-top: 15px;
+    background: var(--pink);
+    color: var(--white);
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+.dashboard-card a:hover {
+    background: var(--pink-hover);
+    color: var(--white);
+}
+
+/* Add Product */
+.add-product-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.add-product-container h1 {
+    margin-bottom: 10px;
+    color: var(--black);
+}
+
+.add-product-container p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.add-product-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.add-product-container input,
+.add-product-container textarea,
+.add-product-container select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.add-product-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.add-product-container button {
+    width: 100%;
+}
+
+/* Button Colors */
+button,
+.dashboard-card a {
+    background-color: #e91e63;
+    color: #ffffff;
+}
+
+button:hover,
+.dashboard-card a:hover {
+    background-color: #c2185b;
+    color: #ffffff;
+}
+
+button:disabled {
+    background-color: #e9a0b8;
+    color: #ffffff;
+    cursor: not-allowed;
+}

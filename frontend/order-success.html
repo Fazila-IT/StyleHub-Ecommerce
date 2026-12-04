@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful | StyleHub</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 85%;
+        }
+
+        .check {
+            font-size: 60px;
+            color: green;
+        }
+
+        h1 {
+            color: #e91e63;
+        }
+
+        a {
+            display: inline-block;
+            background: #e91e63;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="check">✓</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with StyleHub.</p>
+
+        <p>Your Order ID:</p>
+        <h3 id="orderId">Loading...</h3>
+
+        <a href="index.html">Continue Shopping</a>
+    </div>
+
+    <script>
+        const orderId = localStorage.getItem("lastOrderId");
+        document.getElementById("orderId").textContent =
+            orderId || "Your order has been received";
+    </script>
+
+</body>
+</html>

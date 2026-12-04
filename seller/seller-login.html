@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Login | StyleHub</title>
+    <link rel="stylesheet" href="seller.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>StyleHub<span>.</span></h1>
+            <h2>Seller Login</h2>
+            <p>Login to manage your store</p>
+
+            <form id="sellerLoginForm">
+
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+                <div style="text-align: right; margin-top: 8px;">
+   <a href="../frontend/forgot-password.html?type=seller"
+       style="color: #8b6337; font-size: 13px; text-decoration: none;">
+        Forgot Password?
+    </a>
+</div>
+
+                <button type="submit">Login</button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="seller.js"></script>
+
+</body>
+</html>

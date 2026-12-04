@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | StyleHub</title>
+    <link rel="stylesheet" href="seller.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h2>StyleHub<span>.</span> Seller Panel</h2>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1>Seller Dashboard</h1>
+        <p>Welcome, <strong id="sellerName">Seller</strong>!</p>
+        <p>Manage your StyleHub store from here.</p>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h2>Products</h2>
+                <p>Manage your store products.</p>
+                <a href="products.html">View Products</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Add Product</h2>
+                <p>Add new products to your store.</p>
+                <a href="add-product.html">Add Product</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Manage Categories</h2>
+                <p>Add and manage your store categories.</p>
+                <a href="categories.html">Manage Categories</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Customer Orders</h2>
+                <p>View orders placed by customers.</p>
+                <a href="orders.html">View Orders</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        const seller = JSON.parse(
+            localStorage.getItem("loggedInSeller") || "null"
+        );
+
+        if (!seller) {
+            window.location.href = "seller-login.html";
+        } else {
+            document.getElementById("sellerName").textContent =
+                seller.full_name;
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", function () {
+            localStorage.removeItem("loggedInSeller");
+            window.location.href = "seller-login.html";
+        });
+    </script>
+
+</body>
+</html>
