@@ -21,7 +21,7 @@ function getAuthHeaders() {
 async function loadOrders() {
     try {
         const response = await fetch(
-            "http://localhost:3000/api/seller/orders",
+            "https://style-hub-ecommerce-git-main-fazila-it.vercel.app/api/seller/orders",
             {
                 headers: getAuthHeaders()
             }
@@ -102,7 +102,7 @@ async function updateOrderStatus(orderId) {
 
     try {
         const response = await fetch(
-            `http://localhost:3000/api/seller/orders/${orderId}/status`,
+            `https://style-hub-ecommerce-git-main-fazila-it.vercel.app/api/seller/orders/${orderId}/status`,
             {
                 method: "PATCH",
                 headers: getAuthHeaders(),
@@ -131,7 +131,7 @@ async function updatePaymentStatus(orderId) {
 
     try {
         const response = await fetch(
-            `http://localhost:3000/api/seller/orders/${orderId}/payment`,
+            `https://style-hub-ecommerce-git-main-fazila-it.vercel.app/api/seller/orders/${orderId}/payment`,
             {
                 method: "PATCH",
                 headers: getAuthHeaders(),

@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000/api/products";
+const API_URL = "https://style-hub-ecommerce-git-main-fazila-it.vercel.app/api/products";
 
 const productContainer = document.getElementById("productContainer");
 
@@ -58,7 +58,7 @@ async function loadProducts() {
 async function loadCategories() {
     try {
         const response = await fetch(
-            "http://localhost:3000/api/seller/categories"
+            "https://style-hub-ecommerce-git-main-fazila-it.vercel.app/api/seller/categories"
         );
 
         const data = await response.json();
@@ -122,7 +122,7 @@ async function loadCategories() {
                 if (category.image_url) {
                     img.src = category.image_url.startsWith("http")
                         ? category.image_url
-                        : `http://localhost:3000${category.image_url}`;
+                        : `https://style-hub-ecommerce-git-main-fazila-it.vercel.app${category.image_url}`;
                 } else {
                     img.src = "https://placehold.co/400x300?text=Category";
                 }

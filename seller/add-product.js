@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://style-hub-ecommerce-git-main-fazila-it.vercel.app";
 
 // GET SELLER TOKEN
 const sellerToken = localStorage.getItem("sellerToken");

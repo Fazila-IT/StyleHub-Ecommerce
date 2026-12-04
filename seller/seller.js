@@ -15,7 +15,7 @@ loginForm.addEventListener("submit", async function (event) {
     try {
 
         const response = await fetch(
-            "http://localhost:3000/api/seller/login",
+            "https://style-hub-ecommerce-git-main-fazila-it.vercel.app/api/seller/login",
             {
                 method: "POST",
                 headers: {
