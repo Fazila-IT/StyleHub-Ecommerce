@@ -23,6 +23,7 @@ const PORT = process.env.PORT || 3000;
 // MIDDLEWARE
 app.use(cors({
     origin: [
+        "https://stylehub-seller.vercel.app",
         "https://stylehub-ecommerce-cv4x.netlify.app",
         "https://stylehub-ecommerce-13du.netlify.app",
         "http://localhost:5500",
