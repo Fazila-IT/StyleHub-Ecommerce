@@ -114,7 +114,7 @@ app.post("/api/seller/upload-image", verifyToken, requireSeller, upload.single("
     res.json({
         success: true,
         message: "Image uploaded successfully!",
-        image_url: `https://style-hub-ecommerce-git-main-fazila-it.vercel.app/uploads/${req.file.filename}`
+        image_url: `http://localhost:3000/uploads/${req.file.filename}`
     });
 });
 

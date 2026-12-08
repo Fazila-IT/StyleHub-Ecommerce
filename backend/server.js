@@ -21,7 +21,18 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // MIDDLEWARE
-app.use(cors());
+app.use(cors({
+    origin: [
+        "https://stylehub-ecommerce-cv4x.netlify.app",
+        "https://stylehub-ecommerce-13du.netlify.app",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+app.options(/.*/, cors());
 app.use(express.json());
 
 // JWT AUTHENTICATION MIDDLEWARE
@@ -544,6 +555,7 @@ app.post("/api/login", async (req, res) => {
 
 
 // SELLER LOGIN
+
 app.post("/api/seller/login", async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -555,6 +567,25 @@ app.post("/api/seller/login", async (req, res) => {
             });
         }
 
+        // ONLY APPROVED SELLER EMAIL CAN LOGIN
+        const allowedEmail = process.env.SELLER_LOGIN_EMAIL
+            ?.trim()
+            .toLowerCase();
+
+        if (!allowedEmail) {
+            return res.status(500).json({
+                success: false,
+                message: "Seller login is not configured."
+            });
+        }
+
+        if (email.trim().toLowerCase() !== allowedEmail) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid email or password."
+            });
+        }
+
         const result = await pool.query(
             "SELECT * FROM sellers WHERE LOWER(TRIM(email)) = LOWER(TRIM($1))",
             [email]
@@ -563,7 +594,7 @@ app.post("/api/seller/login", async (req, res) => {
         if (result.rows.length === 0) {
             return res.status(401).json({
                 success: false,
-                message: "Seller account not found."
+                message: "Invalid email or password."
             });
         }
 
@@ -577,11 +608,10 @@ app.post("/api/seller/login", async (req, res) => {
         if (!isMatch) {
             return res.status(401).json({
                 success: false,
-                message: "Incorrect email or password."
+                message: "Invalid email or password."
             });
         }
 
-        // GENERATE SELLER TOKEN
         const token = jwt.sign(
             {
                 seller_id: seller.seller_id,
@@ -612,7 +642,6 @@ app.post("/api/seller/login", async (req, res) => {
         });
     }
 });
-
 
 // ADD NEW PRODUCT
 app.post("/api/seller/products", verifyToken, requireSeller, async (req, res) => {
@@ -765,8 +794,34 @@ app.patch("/api/seller/orders/:id/status", verifyToken, requireSeller, async (re
     }
 });
 
+ // GET ALL SELLER PRODUCTS
+app.get("/api/seller/products", verifyToken, requireSeller, async (req, res) => {
+    try {
+        const result = await pool.query(`
+            SELECT products.*, categories.category_name
+            FROM products
+            LEFT JOIN categories
+            ON products.category_id = categories.category_id
+            ORDER BY products.product_id DESC
+        `);
+
+        res.json({
+            success: true,
+            products: result.rows
+        });
+
+    } catch (error) {
+        console.error("Get Seller Products Error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to load products."
+        });
+    }
+});
+
 // GET ONE PRODUCT FOR EDITING
-app.get("/api/seller/products/:id", async (req, res) => {
+app.get("/api/seller/products/:id", verifyToken, requireSeller, async (req, res) => {
     try {
         const productId = req.params.id;
 
@@ -1081,7 +1136,7 @@ app.post("/api/seller/categories", verifyToken, requireSeller, async (req, res) 
 
 
 // DELETE CATEGORY
-app.delete("/api/seller/categories/:id", async (req, res) => {
+app.delete("/api/seller/categories/:id", verifyToken, requireSeller, async (req, res) => {
     try {
         const categoryId = Number(req.params.id);
 
@@ -1138,7 +1193,7 @@ app.delete("/api/seller/categories/:id", async (req, res) => {
 });
 
 // EDIT CATEGORY
-app.put("/api/seller/categories/:id", async (req, res) => {
+app.put("/api/seller/categories/:id", verifyToken, requireSeller, async (req, res) => {
     try {
         const categoryId = Number(req.params.id);
         const name = req.body.category_name?.trim();

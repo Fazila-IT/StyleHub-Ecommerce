@@ -20,7 +20,7 @@ async function loadOrders() {
     try {
 
         const response = await fetch(
-            "https://style-hub-ecommerce-git-main-fazila-it.vercel.app/api/orders?email=" +
+            "http://localhost:3000/api/orders?email=" +
             encodeURIComponent(loggedInUser.email)
         );
 

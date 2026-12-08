@@ -1,5 +1,5 @@
 
-const API_URL = "https://style-hub-ecommerce-git-main-fazila-it.vercel.app/api";
+const API_URL = "http://localhost:3000/api";
 
 // Get account type from the login page URL
 const urlParams = new URLSearchParams(window.location.search);
