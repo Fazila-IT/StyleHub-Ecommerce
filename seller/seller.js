@@ -2,8 +2,13 @@
 const loginForm = document.getElementById("sellerLoginForm");
 const message = document.getElementById("message");
 
-loginForm.addEventListener("submit", async function (event) {
+// Automatically select backend based on website environment
+const API_URL = window.location.hostname === "localhost" ||
+                window.location.hostname === "127.0.0.1"
+    ? "http://localhost:3000"
+    : "https://style-hub-ecommerce.vercel.app";
 
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const email = document.getElementById("email").value;
@@ -13,18 +18,14 @@ loginForm.addEventListener("submit", async function (event) {
     message.style.color = "";
 
     try {
-
         const response = await fetch(
-            "http://localhost:3000/api/seller/login",
+            `${API_URL}/api/seller/login`,
             {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-                    email: email,
-                    password: password
-                })
+                body: JSON.stringify({ email, password })
             }
         );
 
@@ -34,17 +35,12 @@ loginForm.addEventListener("submit", async function (event) {
             throw new Error(data.message || "Login failed.");
         }
 
-        // SAVE SELLER DETAILS
         localStorage.setItem(
             "loggedInSeller",
             JSON.stringify(data.seller)
         );
 
-        // SAVE JWT TOKEN
-        localStorage.setItem(
-            "sellerToken",
-            data.token
-        );
+        localStorage.setItem("sellerToken", data.token);
 
         message.textContent = "Login successful!";
         message.style.color = "green";
@@ -52,10 +48,7 @@ loginForm.addEventListener("submit", async function (event) {
         window.location.href = "dashboard.html";
 
     } catch (error) {
-
         message.textContent = error.message;
         message.style.color = "red";
-
     }
-
 });
