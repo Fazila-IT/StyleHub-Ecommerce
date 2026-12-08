@@ -1,5 +1,5 @@
 
-const API_URL = "http://https://style-hub-ecommerce.vercel.app/api";
+const API_URL = "https://style-hub-ecommerce.vercel.app/api";
 
 // Get account type from the login page URL
 const urlParams = new URLSearchParams(window.location.search);

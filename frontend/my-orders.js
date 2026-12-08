@@ -20,7 +20,7 @@ async function loadOrders() {
     try {
 
         const response = await fetch(
-            "http://https://style-hub-ecommerce.vercel.app/api/orders?email=" +
+            "https://style-hub-ecommerce.vercel.app/api/orders?email=" +
             encodeURIComponent(loggedInUser.email)
         );
 

@@ -12,7 +12,7 @@ loginForm.addEventListener("submit", async function (event) {
     loginMessage.style.color = "blue";
 
     try {
-        const response = await fetch("http://https://style-hub-ecommerce.vercel.app/api/login", {
+        const response = await fetch("https://style-hub-ecommerce.vercel.app/api/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

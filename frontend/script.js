@@ -1,5 +1,5 @@
 
-const API_URL = "http://https://style-hub-ecommerce.vercel.app/api/products";
+const API_URL = "https://style-hub-ecommerce.vercel.app/api/products";
 
 const productContainer = document.getElementById("productContainer");
 
@@ -58,7 +58,7 @@ async function loadProducts() {
 async function loadCategories() {
     try {
         const response = await fetch(
-            "http://https://style-hub-ecommerce.vercel.app/api/seller/categories"
+            "https://style-hub-ecommerce.vercel.app/api/seller/categories"
         );
 
         const data = await response.json();

@@ -14,7 +14,7 @@ signupForm.addEventListener("submit", async function (event) {
     signupMessage.style.color = "blue";
 
     try {
-        const response = await fetch("http://https://style-hub-ecommerce.vercel.app/api/signup", {
+        const response = await fetch("https://style-hub-ecommerce.vercel.app/api/signup", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
