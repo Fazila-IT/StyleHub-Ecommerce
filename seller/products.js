@@ -1,4 +1,6 @@
 
+const API_URL = "https://style-hub-ecommerce.vercel.app";
+
 const productsContainer = document.getElementById("productsContainer");
 
 const seller = JSON.parse(localStorage.getItem("loggedInSeller"));
@@ -12,7 +14,7 @@ if (!seller || !sellerToken) {
 async function loadProducts() {
     try {
         const response = await fetch(
-            "http://localhost:3000/api/seller/products",
+            `${API_URL}/api/seller/products`,
             {
                 headers: {
                     "Authorization": `Bearer ${sellerToken}`
@@ -75,7 +77,7 @@ async function loadProducts() {
 async function deleteProduct(productId) {
     try {
         const response = await fetch(
-            `http://localhost:3000/api/seller/products/${productId}`,
+            `${API_URL}/api/seller/products/${productId}`,
             {
                 method: "DELETE",
                 headers: {

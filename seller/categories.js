@@ -1,9 +1,8 @@
 
 (function () {
 
-    const API_URL = "http://localhost:3000/api/seller/categories";
-    const UPLOAD_URL = "http://localhost:3000/api/seller/upload-image";
-
+    const API_URL = "https://style-hub-ecommerce.vercel.app/api/seller/categories";
+    const UPLOAD_URL = "https://style-hub-ecommerce.vercel.app/api/seller/upload-image";
     const sellerToken = localStorage.getItem("sellerToken");
 
     const categoryForm = document.getElementById("categoryForm");

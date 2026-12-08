@@ -1,5 +1,4 @@
-
-const API_URL = "http://localhost:3000";
+const API_URL = "https://style-hub-ecommerce.vercel.app";
 
 // GET SELLER TOKEN
 const sellerToken = localStorage.getItem("sellerToken");
