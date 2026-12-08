@@ -122,7 +122,7 @@ async function loadCategories() {
                 if (category.image_url) {
                     img.src = category.image_url.startsWith("http")
                         ? category.image_url
-                        : `http://https://style-hub-ecommerce.vercel.app${category.image_url}`;
+                        : `https://style-hub-ecommerce.vercel.app${category.image_url}`;
                 } else {
                     img.src = "https://placehold.co/400x300?text=Category";
                 }
