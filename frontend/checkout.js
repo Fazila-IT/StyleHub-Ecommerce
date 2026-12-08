@@ -127,7 +127,7 @@ checkoutForm.addEventListener("submit", async function(event) {
     try {
 
         // Send order to backend
-        const response = await fetch("http://localhost:3000/api/orders", {
+        const response = await fetch("http://https://style-hub-ecommerce.vercel.app/api/orders", {
             method: "POST",
 
             headers: {
