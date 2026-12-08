@@ -159,6 +159,7 @@ function displayProducts(products) {
     }
 
     products.forEach(product => {
+        console.log(product.product_name, product.image_url);
 
         const productCard = document.createElement("div");
         productCard.className = "product-card";
