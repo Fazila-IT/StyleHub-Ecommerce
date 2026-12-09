@@ -305,7 +305,7 @@ StyleHub currently provides two payment options:
 ## 📸 Website Screenshots
 
 ### Buyer homepage
-![Buyer homepage](screenshots/homepage.png)
+![Homepage](screenshots/homepage.png)
 
 ### Categories Page
 ![Categories Page](screenshots/Categories.png)
