@@ -302,6 +302,20 @@ StyleHub currently provides two payment options:
 **Cash on Delivery (COD):** Customers can select COD when placing an order. The payment status is managed through the seller dashboard.
 
 **Simulated Online Payment:** An online payment option is included for demonstration purposes. It does not currently connect to a real payment gateway or process actual financial transactions.
+## 📸 Website Screenshots
+
+### Buyer homepage
+![Buyer homepage](screenshots/homepage.png)
+
+### Categories Page
+![Categories Page](screenshots/Categories.png)
+
+### Seller Dashboard
+![Seller dashboard](screenshots/seller-dashboard.png)
+
+### Manage Categories
+![Manage categories](screenshots/Manage-categories.png)
+
 
 ## ☁️ Deployment
 
